@@ -1,0 +1,18 @@
+body{
+    background-color: rgb(73, 70, 70) !important;
+}
+.card{
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    transition: 0.3s;
+    background-color: white;
+}
+.card:hover{
+    background-color: black;
+    color: white;
+    transform: translateY(-5px);
+}
+.card:hover .card-title,
+.card:hover .card-text{
+    color: white !important;
+}
