@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Controllers.DTO;
 using WebAPI.Data;
@@ -62,7 +63,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost]
-        public JsonResult CrearProducto([FromBody] Producto producto)
+        public IActionResult CrearProducto([FromBody] Producto producto)
         {
             if (producto.Precio <= 0
                  && string.IsNullOrEmpty(producto.Nombre)
@@ -70,41 +71,41 @@ namespace WebAPI.Controllers
                  && !_context.categorias.Any(c => c.Id == producto.CategoriaId)
                  )
             {
-                return Json(new { error = "Datos inválidos" });
+                return NotFound(new { error = "Datos inválidos" });
             }
             _context.productos.Add(producto);
             _context.SaveChanges();
-            return Json(new { message = "Producto creado exitosamente" });
+            return Ok(producto);
         }
 
         [HttpPut]
-        public JsonResult EditarProducto([FromBody] Producto producto)
+        public IActionResult EditarProducto([FromBody] Producto producto)
         {
             var prod = _context.productos.Find(producto.Id);
             if (prod == null)
             {
              
-                return Json(new { error = "Producto no encontrado" });
+                return NotFound(new { error = "Producto no encontrado" });
             }
             prod.Nombre = producto.Nombre;
             prod.Precio = producto.Precio;
             prod.Marca = producto.Marca;
             prod.CategoriaId = producto.CategoriaId;
             _context.SaveChanges();
-            return Json(new { message = "Producto actualizado exitosamente" });
+            return Ok(prod);
         }
 
         [HttpDelete]
-        public JsonResult EliminarProducto(int id)
+        public IActionResult EliminarProducto(int id)
         {
             var prod = _context.productos.Find(id);
             if (prod == null)
             {
-                return Json(new { error = "Producto no encontrado" });
+                return NotFound(new { error = "Producto no puedo borrarse" });
             }
             _context.productos.Remove(prod);
             _context.SaveChanges();
-            return Json(new { message = "Producto eliminado exitosamente" });
+            return Ok(new {estado = "ok"});
         }
     }
 }

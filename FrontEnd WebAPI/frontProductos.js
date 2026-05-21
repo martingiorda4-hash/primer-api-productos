@@ -121,8 +121,8 @@ async function agregarProducto(){
         body: JSON.stringify(producto)
     });  
     const data = await response.json();
-    if(data.message){
-        alert(data.message);
+    if(response.ok){
+        alert("Producto creado correctamente.");
         listarProductos();
         cancelarCambios();
     }
