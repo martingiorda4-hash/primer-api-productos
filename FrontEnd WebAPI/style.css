@@ -1,18 +1,130 @@
+/*ESTILOS GENERALES Y TARJETAS DE PRODCUTOS*/
 body{
     background-color: rgb(73, 70, 70) !important;
 }
-.card{
+.card-producto{
     border: 1px solid #ccc;
     border-radius: 15px;
     transition: 0.3s;
     background-color: white;
 }
-.card:hover{
+.card-producto:hover{
     background-color: black;
     color: white;
     transform: translateY(-5px);
 }
-.card:hover .card-title,
-.card:hover .card-text{
+
+.card-producto:hover .card-title,
+.card-producto:hover .card-text{
     color: white !important;
+}
+
+/*ESTILOS DEL LOGIN*/
+.card-login{
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+}
+
+.input-group-text{
+    background: rgba(255, 255, 255, 0.25) !important;
+    border: none;
+    color: #FFFFFF !important;
+    font-size: 18px;
+    padding: 10px 14px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.form-control.login{
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border: none;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+}
+
+.form-control.login::placeholder{
+    color: #EEEEEE !important;
+    opacity: 1 !important;
+}
+
+.form-control.login:focus{
+    background: rgba(255, 255, 255, 0.35) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary{
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    transition: 0.3s ease;
+}
+.btn-primary:hover{
+    background-position: right;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(0, 0, 0, 0.25);
+}
+
+.productoNuevo{
+    width: 350px;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.1);
+    align-self: flex-start;
+    margin-left: 15px;
+    margin-top: 15px;
+}
+
+.form-control{
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border: none;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    border-radius: 8px; 
+}
+.form-control::placeholder{
+    color: rgba(255, 255, 255, 0.5)!important;
+    opacity: 1 !important;
+}
+.form-select{
+    height: 35px;
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #FFFFFF !important;
+    border: none; 
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+}
+.form-select option{
+    color: #727171 !important;
+    opacity: 1 !important;
+}
+.form-control:focus{
+    background: rgba(255, 255, 255, 0.35) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+.btn-primary.producto{
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    transition: 0.3s ease;
+
 }
